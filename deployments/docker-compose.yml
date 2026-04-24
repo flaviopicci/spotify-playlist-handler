@@ -1,0 +1,10 @@
+volumes:
+  var-run-spotify:
+
+services:
+  spotify-playlist-handler:
+    image: spotify-playlist-handler:latest
+    env_file:
+      - ../.env
+    volumes:
+      - var-run-spotify:/var/run/spotify

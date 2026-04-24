@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:developer.spotify.com)",
+      "Bash(curl -s \"https://developer.spotify.com/reference/web-api/open-api-schema.yaml\")",
+      "Read(//tmp/**)",
+      "Bash(go get *)",
+      "Bash(go mod *)",
+      "Bash(go build *)"
+    ]
+  }
+}

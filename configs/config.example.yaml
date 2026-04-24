@@ -1,0 +1,40 @@
+# spotify-playlist-handler configuration
+# All fields can also be set via environment variables with the SPOTIFY_ prefix.
+# Example: SPOTIFY_CLIENT_ID=abc123  overrides client_id below.
+# Lists: SPOTIFY_SOURCE_PLAYLISTS=id1,id2,id3
+
+# TCP port the HTTP server listens on.
+port: "8080"
+
+# The redirect URI registered in your Spotify app's dashboard.
+public_base_url: "http://127.0.0.1:8080"
+
+# Crontab expression for the scheduled rebuild (runs in local timezone).
+# Default: daily at 06:00.  Format: "min hour dom month dow"
+schedule: "0 6 * * *"
+
+# Spotify app credentials (from https://developer.spotify.com/dashboard)
+client_id: "some-client-id"
+client_secret: "some-client-secret"
+
+# Path of the latest refresh token obtained by visiting /api/v1/auth/login once.
+refresh_token_path: "refresh_token.txt"
+
+# Spotify ID of the playlist to rebuild on each run.
+target_playlist: "playlist-id"
+
+# Spotify show IDs to include. For each show the latest episode is fetched and
+# placed in order, followed by 2 random songs, then the next show, and so on.
+source_podcasts:
+  - "source-podcast-id-1"
+  - "source-podcast-id-2"
+
+# One or more playlists whose tracks form the random song pool.
+# private: false (default) → scrape open.spotify.com (no auth required)
+# private: true            → use the Spotify Web API (requires refresh token)
+# Tracks appearing in multiple playlists are deduplicated automatically.
+source_playlists:
+  - id: "some-playlist-id-1"
+    private: false
+  - id: "some-playlist-id-2"
+    private: true
